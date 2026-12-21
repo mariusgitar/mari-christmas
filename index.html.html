@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<title>Julegave til Mari</title>
+<meta name="claude:search" content="Et lite interaktivt julegavekort på norsk. Mottakeren snurrer en krank med tommelen for å sykle til badstua, tørker dugg av et badstuvindu og fisker sushi fra brygga for å låse opp et gavekort på badstue og sushi. Tegnet i laks, sjøgrønt og snøhvitt, med en maki som sol. Skrapelodd, spill, digitalt gavekort.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Grandstander:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--sea:#123f46;--ink:#10343a;--salmon:#ff8266;--snow:#fffaf4;--wood:#a9673f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--snow);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.d{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:700 17px/1.1 Figtree,system-ui,sans-serif;min-height:52px;padding:12px 24px;border:0;border-radius:14px;background:var(--salmon);color:#2b0f08;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.q{background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#road,#sjo{height:100%;min-height:560px;display:flex;flex-direction:column}
+.scene{flex:1;overflow:hidden;background:linear-gradient(#ff9f86,#ffd2b8 55%,#ffe9d8)}
+.scene>svg{width:100%;height:100%;display:block;overflow:visible}
+.panel{padding:22px max(16px,5vw) 26px;text-align:center;display:grid;gap:14px;justify-items:center;position:relative}
+.panel h1{font-size:clamp(34px,9vw,50px)}
+.panel p{max-width:34em}
+#ride{width:min(100%,460px);display:grid;gap:14px}
+#ride{justify-items:center}#bar{width:100%}
+#dial{width:clamp(170px,27vh,220px);aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:none;touch-action:none;cursor:grab}
+#dial:active{transform:none}#dial svg{display:block;width:100%}
+#fmsg{min-height:4.4em;display:grid;place-items:center}
+#bar{height:14px;border-radius:9px;background:#0a2b30;overflow:hidden}
+#fill{height:100%;width:0;background:var(--salmon);border-radius:9px}
+#msg{min-height:1.5em;display:grid;place-items:center}
+</style>
+<main id="road">
+<div class="scene"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Mari sykler langs sjøen. Kine sitter i sykkelhengeren og spiser sushi.">
+<defs><linearGradient id="hav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa6a6"/><stop offset="1" stop-color="#2a7780"/></linearGradient></defs>
+<g transform="translate(318 74)"><circle r="44" fill="#183a35"/><circle r="38" fill="#fffaf4"/><g fill="#efe3d6"><ellipse cx="-22" cy="-16" rx="5" ry="2.5"/><ellipse cx="20" cy="-22" rx="5" ry="2.5" transform="rotate(40 20 -22)"/><ellipse cx="25" cy="14" rx="5" ry="2.5"/><ellipse cx="-16" cy="25" rx="5" ry="2.5"/><ellipse cx="4" cy="-30" rx="5" ry="2.5"/></g><circle r="17" fill="#ff7a5c"/><path d="M-12-7Q0-1 13-8M-15 2Q0 8 16 1M-10 11Q0 15 11 10" stroke="#ffc0ad" stroke-width="2.5" fill="none"/></g>
+<path d="M-1200 212Q-900 160-600 206T-200 190Q-90 150 20 196T240 188Q330 162 440 202T900 186T1600 206V260H-1200Z" fill="#d98d80"/>
+<rect x="-1200" y="208" width="2800" height="120" fill="url(#hav)"/>
+<path d="M-60 226h70M90 238h50M210 222h80M330 244h90M-240 240h90M470 230h80M620 246h60" stroke="#ffd9c6" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<rect x="-1200" y="290" width="2800" height="500" fill="#fffaf4"/>
+<g id="world"></g>
+<rect x="-1200" y="324" width="2800" height="400" fill="#dfeceb"/>
+<g id="bike">
+<!-- henger -->
+<path d="M126 300H172" stroke="#10343a" stroke-width="5"/>
+<path d="M62 268Q60 222 82 220Q106 222 104 268Z" fill="#2f8f86"/>
+<path d="M66 236Q84 246 101 236L100 229Q84 238 68 229Z" fill="#ffd36e"/>
+<circle cx="84" cy="208" r="17" fill="#f3c3a4"/>
+<path d="M66 206Q66 186 84 186T102 206Q84 199 66 206Z" fill="#c2413b"/><circle cx="84" cy="183" r="6" fill="#fffaf4"/>
+<path d="M65 206Q84 198 103 206" stroke="#fffaf4" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M88 210q3-3 6 0M76 210q3-3 6 0M80 217q5 5 10 0" stroke="#10343a" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g id="arm"><path d="M96 244Q112 246 116 226" stroke="#2f8f86" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M114 228L132 206M118 230L137 210" stroke="#a9673f" stroke-width="2.5" stroke-linecap="round"/><rect x="127" y="197" width="17" height="10" rx="4" fill="#fffaf4"/><path d="M125 199Q135 188 147 199Z" fill="#ff7a5c"/></g>
+<path d="M28 258H132L122 304H40Z" fill="#c2413b"/><path d="M28 258H132L130 267H30Z" fill="#e4655c"/><text x="80" y="289" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="13" fill="#fffaf4">VIP-henger</text>
+<g class="w" data-r="18" data-x="80" data-y="309"></g>
+<!-- sykkel -->
+<g class="w" data-r="30" data-x="172" data-y="297"></g><g class="w" data-r="30" data-x="272" data-y="297"></g>
+<path id="legB" fill="none" stroke="#0a2b30" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 297L216 300L200 248L172 297M202 254L256 246L216 300M252 232L272 297" fill="none" stroke="#2a7780" stroke-width="6" stroke-linejoin="round"/>
+<path d="M188 243H212" stroke="#10343a" stroke-width="8" stroke-linecap="round"/><path d="M252 233Q264 226 268 236" stroke="#10343a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path id="cr" stroke="#10343a" stroke-width="4"/><circle cx="216" cy="300" r="8" fill="#10343a"/>
+<path id="legF" fill="none" stroke="#10343a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 240Q192 186 222 178Q240 184 236 200Q222 222 214 242Z" fill="#ff7a5c"/><path d="M226 194Q240 218 258 231" stroke="#e5604a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M222 178Q206 184 190 176L188 184Q206 194 228 188Z" fill="#fffaf4"/>
+<path d="M224 164Q206 172 212 184Q222 180 228 170Z" fill="#6d3f28"/>
+<circle cx="236" cy="160" r="17" fill="#f3c3a4"/><path d="M217 158Q218 138 238 139Q256 142 255 156Z" fill="#fffaf4"/><path d="M228 142L225 157M239 140V157" stroke="#ff7a5c" stroke-width="3"/>
+<path d="M245 161v3M241 170q5 3 8-1" stroke="#10343a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</g>
+<g id="bub"><rect x="6" y="116" width="196" height="50" rx="14" fill="#fffaf4"/><path d="M76 164L84 178L96 164Z" fill="#fffaf4"/><text font-family="Figtree,sans-serif" font-weight="700" font-size="13.5" fill="#10343a"><tspan id="b1" x="104" y="137" text-anchor="middle"></tspan><tspan id="b2" x="104" y="154" text-anchor="middle"></tspan></text></g>
+</svg></div>
+<section class="panel">
+<div id="intro" style="display:grid;gap:14px;justify-items:center"><h1>God jul, Mari!</h1>
+<p>Et gavekort venter i Kjerringvik. Som ergoterapeut vet du at mestring kommer av aktivitet, så du må sykle dit. Kine blir med på sin måte.</p>
+<button id="go">Sett deg på sykkelen</button></div>
+<div id="ride" hidden><p id="msg" aria-live="polite"></p><div id="bar"><div id="fill"></div></div>
+<button id="dial" aria-label="Snurr kranken for å tråkke"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="97" fill="#0a2b30"/><circle r="66" fill="none" stroke="#2f7079" stroke-width="44"/><path d="M-47-47A66 66 0 0 1 47-47M34-51L48-46L49-61" fill="none" stroke="#8fc0c2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g id="knob"><path d="M0 0H66" stroke="#fffaf4" stroke-width="13" stroke-linecap="round"/><circle cx="66" r="29" fill="#c9523a"/><circle cx="66" r="24" fill="#ff8266"/></g><circle r="17" fill="#fffaf4"/><circle r="7" fill="#0a2b30"/></svg></button></div>
+<div id="there" hidden style="display:grid;gap:14px;justify-items:center"><h2 style="font-size:34px">Framme!</h2><p>Aktivitetsanalyse: utmerket tråkkfunksjon. Passasjeren trenger oppfølging. Nå er det bare å gå inn i varmen.</p><button id="inn">Gå inn i badstua</button></div>
+</section>
+</main>
+<style>
+#sauna{min-height:100%;padding:26px 16px 34px;display:grid;gap:18px;justify-items:center;align-content:center;text-align:center;background:repeating-linear-gradient(#8f5231 0 3px,#b06d43 3px 8px,#a9673f 8px 62px);color:#fff}
+#sauna h2{font-size:clamp(28px,7.5vw,40px);text-shadow:0 2px 0 #5d2f18}
+#sauna>p,#after{background:#5a2d17;border-radius:12px;padding:10px 16px;max-width:520px}
+#win{position:relative;width:min(100%,520px);border:14px solid #6d3a20;border-radius:20px;box-shadow:0 0 0 4px #c98a5e,0 12px 0 #5a2d17;overflow:hidden;background:var(--snow);color:var(--ink)}
+#win canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .9s}
+#gift{padding:0 20px 22px;display:grid;gap:14px;text-align:left}
+#gift svg{display:block;width:calc(100% + 40px);margin:0 -20px}
+#gift h3{font-size:clamp(30px,8vw,40px)}
+#gift ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#gift li b{display:block;font-size:18px}
+#gift small{font-size:14px;line-height:1.4;border-top:2px dashed #ff8266;padding-top:12px}
+#after{display:grid;gap:8px;justify-items:center;padding:18px}
+.s{position:fixed;top:-60px;width:44px;pointer-events:none;animation:f 4s ease-in forwards}
+@keyframes f{to{transform:translateY(115vh) rotate(500deg)}}
+</style>
+<main id="sauna" hidden>
+<h2 id="st">Oi, her var det dugg</h2><p id="sp">Tørk av vinduet med fingeren. Store, sirkulære bevegelser, takk.</p>
+<div id="win"><div id="gift" aria-live="polite">
+<svg viewBox="0 0 480 130" aria-hidden="true"><rect width="480" height="130" fill="#ffc6ae"/><rect y="70" width="480" height="60" fill="#2a7780"/><path d="M20 88h70M380 84h70M330 108h50M60 112h60" stroke="#ffd9c6" stroke-width="4" stroke-linecap="round"/><g id="ovn"><path d="M168 118L180 62H300L312 118Z" fill="#10343a"/><path d="M196 104L202 78H278L284 104Z" fill="#ffd36e"/><g fill="#7f8f90"><circle cx="200" cy="54" r="14"/><circle cx="228" cy="50" r="16"/><circle cx="256" cy="52" r="15"/><circle cx="282" cy="54" r="13"/></g><path d="M212 30Q200 20 212 6M242 28Q230 16 242 2M272 30Q260 20 272 6" stroke="#fffaf4" stroke-width="8" fill="none" stroke-linecap="round"/></g><g id="nig" transform="translate(150 26)"><rect x="0" y="42" width="180" height="44" rx="22" fill="#fffaf4"/><path d="M-8 52Q10 2 90 4T190 52Q90 34-8 52Z" fill="#ff7a5c"/><path d="M34 18Q44 28 42 40M74 9Q86 20 84 36M118 9Q130 20 128 37M156 18Q166 28 164 43" stroke="#ffc0ad" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M66 60q6-7 12 0M102 60q6-7 12 0M82 70q8 8 16 0" stroke="#10343a" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="58" y="-8" width="64" height="18" rx="7" fill="#fff" transform="rotate(-6 90 0)"/></g></svg>
+<h3 class="d" id="gt"></h3>
+<p>Til Mari, fra Kine</p>
+<ul><li><b>Først: varme</b>KUR Sauna i Kjerringvik. Vi svetter helt uten å tråkke.</li>
+<li><b>Så: sjøen</b>Ett dypp. Hyling regnes som pusteteknikk.</li>
+<li id="gs"></li></ul>
+<small>Vilkår: Gjelder én kveld med mye skravling. Kan ikke byttes mot intervalltrening. Du kan gjerne sykle dit. Kine møter deg der, tørr og uthvilt.</small>
+</div><canvas id="fog" aria-hidden="true"></canvas></div>
+<button id="blow" class="q">Få hjelp med duggen</button>
+<button id="ut" hidden>Gå ut på brygga og fisk</button>
+<div id="after" hidden><p>Send Kine en melding, så finner dere en kveld.</p><button id="copy">Kopier melding til Kine</button><button id="again" class="q">Sykle en gang til</button></div>
+</main>
+<main id="sjo" hidden>
+<div class="scene" id="fs" style="touch-action:none;cursor:grab"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Mari og Kine sitter på brygga med fiskestang. Sushi svømmer i sjøen.">
+<path d="M-1200 128Q-900 80-600 120T-200 108Q-60 70 60 112T260 104Q360 82 460 116T900 100T1600 120V160H-1200Z" fill="#d98d80"/>
+<rect x="-1200" y="136" width="2800" height="900" fill="#2a7780"/><path d="M-1200 270Q-1000 254-800 270T-400 270T0 270T400 270T800 270T1200 270T1600 270V1100H-1200Z" fill="#1f616b"/><path d="M-1200 362Q-900 342-600 362T0 360T600 362T1600 356V1100H-1200Z" fill="#174c55"/>
+<path d="M210 152h50M300 170h40M-90 160h60M440 156h70" stroke="#ffd9c6" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<path d="M20 126V300M120 126V300" stroke="#5a2d17" stroke-width="12"/><rect x="-1200" y="122" width="1345" height="14" fill="#a9673f"/><rect x="-1200" y="132" width="1345" height="6" fill="#6d3a20"/>
+<g transform="translate(44 0)"><path d="M10 122Q34 118 36 150M2 124Q24 122 24 152" stroke="#f3c3a4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-14 126Q-16 82 6 80Q26 84 22 126Z" fill="#2f8f86"/><circle cx="8" cy="66" r="15" fill="#f3c3a4"/><path d="M-9 62Q-7 38 8 30Q23 38 25 62Q8 54-9 62Z" fill="#ffd36e"/><path d="M9 66q3-3 6 0M4 73q5 5 10 0" stroke="#10343a" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 0)"><path d="M10 122Q34 118 36 150M2 124Q24 122 24 152" stroke="#f3c3a4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-14 126Q-16 82 6 80Q26 84 22 126Z" fill="#fffaf4"/><path d="M-4 64Q-16 78-6 88Q4 84 4 70Z" fill="#6d3f28"/><circle cx="8" cy="66" r="15" fill="#f3c3a4"/><path d="M-9 62Q-7 38 8 30Q23 38 25 62Q8 54-9 62Z" fill="#ff7a5c"/><path d="M9 66q3-3 6 0M4 73q5 5 10 0" stroke="#10343a" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<path d="M118 98L128 102" stroke="#fffaf4" stroke-width="11" stroke-linecap="round"/><path d="M118 106Q160 70 206 46" stroke="#6d3a20" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g transform="translate(318 122)"><path d="M-70 14H70L56 32H-56Z" fill="#a9673f"/><rect x="-76" y="8" width="152" height="9" rx="3" fill="#c98a5e"/><g id="plate"></g></g>
+<g id="swim"></g>
+<path id="line" fill="none" stroke="#fffaf4" stroke-width="1.8"/><g id="hook"><circle r="20" fill="#fffaf4" opacity=".16"/><path d="M0-10V6A7 7 0 0 1-14 6L-10 2" fill="none" stroke="#fffaf4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div>
+<section class="panel"><h2 style="font-size:32px" id="fh">Fisk middagen</h2><p id="fmsg" aria-live="polite"></p>
+<button id="ferdig" hidden>Se hele gavekortet</button><button id="kf" class="q">La Kine fiske en bit</button></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',END=1500,N=16;
+let st='intro',n=0,got=[],x=0,raf=0,wiped=false;
+const tree=(a,s)=>`<g transform="translate(${a} 326) scale(${s})"><rect x="-4" y="-14" width="8" height="16" fill="#6d3f28"/><path d="M0-96Q10-66 26-52H14Q22-34 36-12Q0-4-36-12Q-22-34-14-52H-26Q-10-66 0-96Z" fill="#1f5b57"/><path d="M0-96Q10-66 22-55Q0-62-20-56Q-8-68 0-96Z" fill="#fffaf4"/></g>`;
+const sign=(a,t,u)=>`<g transform="translate(${a} 0)"><path d="M0 326V240" stroke="#10343a" stroke-width="5"/><rect x="-58" y="206" width="116" height="42" rx="6" fill="#ffd36e" stroke="#10343a" stroke-width="3"/><text text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13.5" fill="#10343a"><tspan x="0" y="224">${t}</tspan><tspan x="0" y="240">${u}</tspan></text></g>`;
+const cab=END+252;
+$('world').innerHTML=[[-300,1],[-190,.8],[350,.9],[395,.6],[640,1],[700,.7],[1040,.8],[1190,1.1],[1480,.7],[cab+190,1],[cab+260,.7],[cab+420,1]].map(t=>tree(...t)).join('')
++sign(520,'Kjerringvik','4 km')+sign(880,'Motvind','Selvfølgelig')+sign(1330,'Kjerringvik','Straks!')
++`<g transform="translate(${cab} 0)"><rect x="0" y="222" width="130" height="106" fill="#8a4b2b"/><path d="M0 240H130M0 258H130M0 276H130M0 294H130M0 312H130" stroke="#6d3a20" stroke-width="2"/><path d="M-12 224L26 188H142V224Z" fill="#10343a"/><path d="M-12 224L26 188H142V196H30L0 224Z" fill="#fffaf4"/><rect x="96" y="160" width="13" height="30" fill="#10343a"/><path d="M103 154Q92 140 104 128T102 100" stroke="#fffaf4" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/><rect x="12" y="246" width="34" height="80" fill="#5a2d17"/><circle cx="40" cy="288" r="3" fill="#ffd36e"/><rect x="60" y="244" width="58" height="44" rx="4" fill="#ffd36e" stroke="#5a2d17" stroke-width="5"/><text x="88" y="214" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="16" fill="#fffaf4">Badstue</text></g>`;
+document.querySelectorAll('.w').forEach(g=>{const r=+g.dataset.r;let s='';for(let i=0;i<6;i++)s+=`<path d="M0 0L${r*Math.cos(i*Math.PI/3)} ${r*Math.sin(i*Math.PI/3)}" stroke="#8fb3b3" stroke-width="2"/>`;g.innerHTML=s+`<circle r="${r}" fill="none" stroke="#10343a" stroke-width="5"/>`});
+const leg=a=>{const fx=216+14*Math.cos(a),fy=300+14*Math.sin(a)-3,hx=202,hy=238,dx=fx-hx,dy=fy-hy,d=Math.hypot(dx,dy),L=41,h=Math.sqrt(Math.max(0,L*L-d*d/4));return `M${hx} ${hy}L${hx+dx/2+dy/d*h} ${hy+dy/2-dx/d*h}L${fx} ${fy}h9`};
+const draw=()=>{const a=x/END*N*Math.PI;$('world').setAttribute('transform',`translate(${-x} 0)`);
+document.querySelectorAll('.w').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) rotate(${x/g.dataset.r*57.3})`));
+$('legF').setAttribute('d',leg(a));$('legB').setAttribute('d',leg(a+Math.PI));$('cr').setAttribute('d',`M${216+14*Math.cos(a)} ${300+14*Math.sin(a)}L${216-14*Math.cos(a)} ${300-14*Math.sin(a)}`);
+$('bike').setAttribute('transform',`translate(0 ${Math.sin(x/16)*1.3})`)};
+const tick=()=>{const t=n/N*END;x+=(t-x)*.12;if(Math.abs(t-x)<.4)x=t;draw();raf=x===t?0:requestAnimationFrame(tick)};
+const say=[['Jeg sitter kjempegodt.','Bare kjør!'],['Jeg bidrar med moralsk','støtte og wasabi.'],['Oi, motvind! Merker','ingenting her bak.'],['Fin puls, Mari!','Min er helt rolig.'],['Jeg lukter badstue.','Eller er det deg?'],['Framme! Puh,','jeg er helt utslitt.']];
+const tips=['Snurr pedalen rundt med tommelen.','Nydelig rytme. Dette er ren folkehelse.','Husk ergonomien: senk skuldrene.','Kine har spist to biter til.','Siste bakken! Den er flat, men likevel.'];
+const show=()=>{$('sjo').hidden=st!=='sjo';$('road').hidden=st==='sauna'||st==='sjo';$('sauna').hidden=st!=='sauna';$('intro').hidden=st!=='intro';$('ride').hidden=st!=='ride';$('there').hidden=st!=='there';
+$('fill').style.width=n/N*100+'%';const k=n>=N?5:Math.floor(n/N*5);[$('b1').textContent,$('b2').textContent]=say[k];$('msg').textContent=tips[Math.min(k,4)];
+gave();if(st==='sauna')requestAnimationFrame(fog);if(st==='sjo'&&!fr){ft=0;fr=requestAnimationFrame(swim)}};
+const ped=d=>{if(st!=='ride')return;n=Math.min(N,n+d);if(n>=N){st='there';th=null;show();$('inn').focus({preventScroll:true})}else show();if(!raf)raf=requestAnimationFrame(tick)};
+let th=null,back=0;const D=$('dial'),ang=e=>{const b=D.getBoundingClientRect(),X=e.clientX-b.left-b.width/2,Y=e.clientY-b.top-b.height/2;return Math.hypot(X,Y)<b.width*.1?null:Math.atan2(Y,X)},knob=a=>$('knob').setAttribute('transform',`rotate(${a*57.2958})`);
+D.onpointerdown=e=>{D.setPointerCapture(e.pointerId);th=ang(e);if(th!==null)knob(th)};
+D.onpointermove=e=>{if(!D.hasPointerCapture(e.pointerId))return;const a=ang(e);if(a===null)return;if(th===null){th=a;return}let d=a-th;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;th=a;knob(a);if(d>0){back=0;ped(d/Math.PI)}else{back-=d;if(back>1.2)$('msg').textContent='Andre veien, Mari. Vi skal ikke hjem ennå.'}};
+D.onpointerup=D.onpointercancel=()=>th=null;D.onclick=e=>{if(e.detail===0){ped(1);knob(n*Math.PI)}};
+const rice='<rect x="-24" y="0" width="48" height="15" rx="7" fill="#fffaf4"/>',eyes='<path d="M-8 6q2-3 4 0M4 6q2-3 4 0M-3 9q3 3 6 0" stroke="#10343a" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+const art={laks:rice+'<path d="M-28 4Q-20-13 0-13T28 4Q0-3-28 4Z" fill="#ff7a5c"/><path d="M-14-8q4 4 3 9M0-11q4 4 3 9M13-9q4 4 3 9" stroke="#ffc0ad" stroke-width="2.5" fill="none"/>'+eyes,
+maki:'<circle r="21" fill="#183a35"/><circle r="17" fill="#fffaf4"/><circle cy="-4" r="7" fill="#ff7a5c"/><g transform="translate(0 2)">'+eyes+'</g>',
+reke:rice+'<path d="M-24 4Q-22-13 0-13Q16-13 24-4L36-12L34 0L38 8L24 4Q0-3-24 4Z" fill="#ff9d7e"/><path d="M-12-9v9M-1-12v10M10-11v10" stroke="#fffaf4" stroke-width="3"/>'+eyes,
+stovel:'<path d="M-14-24H6V2Q22 4 24 16H-14Z" fill="#ffd36e"/><path d="M-16 16H26V22H-16Z" fill="#10343a"/><path d="M-14-18H6" stroke="#10343a" stroke-width="3"/>',
+slange:'<ellipse rx="25" ry="19" fill="none" stroke="#0a2429" stroke-width="8"/><ellipse rx="25" ry="19" fill="none" stroke="#5d8b90" stroke-width="2"/><path d="M0-19V-6" stroke="#ffd36e" stroke-width="4"/>'};
+const F=[{k:'laks',y:212,v:34,x:300},{k:'stovel',y:258,v:-20,x:230},{k:'maki',y:306,v:-42,x:120},{k:'slange',y:352,v:24,x:60},{k:'reke',y:392,v:38,x:180}];
+const good=['laks','maki','reke'],txt={laks:'Laks! Fersk, og ferdig med ris.',maki:'En vill maki! De er sky på denne årstiden.',reke:'Scampi! Den kom nesten av seg selv.',stovel:'En gummistøvel. Kine lurer på om vi har soyasaus.',slange:'En sykkelslange! Mari er like glad som for laksen.'};
+$('swim').innerHTML=F.map(f=>`<g id="f-${f.k}">${art[f.k]}</g>`).join('');
+const H={x:215,y:190},T={x:215,y:190};let on=null,ft=0,fr=0,drag=false;
+const plate=()=>{$('plate').innerHTML=good.map((k,i)=>`<g transform="translate(${-48+i*48} -6) scale(.8)" ${got.includes(k)?'':'opacity=".28" style="filter:grayscale(1)"'}>${art[k]}</g>`).join('')};
+const land=k=>{if(good.includes(k)){if(!got.includes(k))got.push(k);const l=3-got.length;$('fmsg').textContent=txt[k]+(l?` ${l} igjen.`:'')}else{$('fmsg').textContent=txt[k];const f=F.find(f=>f.k===k);f.x=f.v>0?-60:460}on=null;havn()};
+const havn=()=>{plate();const d=got.length===3;$('fh').textContent=d?'Middagen er berget!':'Fisk middagen';$('ferdig').hidden=!d;$('kf').hidden=d};
+const swim=t=>{if(st!=='sjo'){fr=0;return}const dt=Math.min(.05,ft?(t-ft)/1000:0);ft=t;H.x+=(T.x-H.x)*Math.min(1,dt*11);H.y+=(T.y-H.y)*Math.min(1,dt*11);
+for(const f of F){const e=$('f-'+f.k);if(got.includes(f.k)){e.setAttribute('display','none');continue}e.removeAttribute('display');
+if(on===f.k){f.x=H.x-6;f.y0=H.y+22}else{f.x+=f.v*dt;if(f.x>455)f.x=-55;if(f.x<-55)f.x=455;f.y0=f.y+Math.sin(t/600+f.y)*5;if(!on&&drag&&Math.hypot(f.x-H.x,f.y0-H.y)<27){on=f.k;$('fmsg').textContent='Napp! Dra den opp av vannet.'}}
+e.setAttribute('transform',`translate(${f.x} ${f.y0}) rotate(${on===f.k?Math.sin(t/70)*9:Math.sin(t/500+f.y)*5})`)}
+if(on&&H.y<142)land(on);$('hook').setAttribute('transform',`translate(${H.x} ${H.y})`);$('line').setAttribute('d',`M206 46Q${(206+H.x)/2+8} ${(46+H.y)/2+10} ${H.x} ${H.y-10}`);fr=requestAnimationFrame(swim)};
+const S=$('fs'),mv=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.firstElementChild.getScreenCTM().inverse());T.x=Math.max(12,Math.min(388,q.x));T.y=Math.max(110,Math.min(405,q.y))};
+S.onpointerdown=e=>{S.setPointerCapture(e.pointerId);drag=true;mv(e)};S.onpointermove=e=>{if(drag)mv(e)};S.onpointerup=S.onpointercancel=()=>{drag=false};
+$('kf').onclick=()=>{const k=good.find(k=>!got.includes(k));if(k){land(k);$('fmsg').textContent='Kine brukte wasabi som agn. '+$('fmsg').textContent}};
+const gave=()=>{const d=got.length===3;$('nig').style.display=d?'':'none';$('ovn').style.display=d?'none':'';$('gt').textContent=d?'Badstue og sushi, med meg!':'Badstue, med meg!';$('gs').innerHTML=d?'<b>Til slutt: sushi</b>Til vi er gode og mette. Denne gangen slipper du å fange den.':'<b>Til slutt: middag</b>Ikke fanget ennå. Stanga står ute på brygga.';$('ut').hidden=!wiped||d;$('after').hidden=!(wiped&&d);if(d){$('st').textContent='Gratulerer, Mari!';$('sp').textContent='Du syklet, tørket og fisket. Resten er ren hygge.'}};
+$('ut').onclick=()=>{st='sjo';if(!got.length)$('fmsg').textContent='Badstue gjør sulten. Dra kroken bort til sushien, og løft den opp av vannet.';havn();show();scrollTo(0,0)};
+$('ferdig').onclick=()=>{st='sauna';show();scrollTo(0,0);regn()};
+const c=$('fog'),g=c.getContext('2d');let p=null,hits=new Set();
+const fog=()=>{if(wiped){c.style.display='none';return}c.style.display='';c.style.opacity=1;hits.clear();const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);
+const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#dbe9e8');q.addColorStop(1,'#b4cfcf');g.fillStyle=q;g.fillRect(0,0,w,h);
+for(let i=0;i<w*h/420;i++){const r=1+Math.random()*3.2,a=Math.random()*w,b=Math.random()*h;g.fillStyle='rgba(70,120,124,.28)';g.beginPath();g.arc(a,b+1,r,0,7);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(a-r*.2,b-r*.2,r*.6,0,7);g.fill()}
+g.fillStyle='#2a7780';g.textAlign='center';g.font='800 '+Math.min(46,w/8)+'px Grandstander,sans-serif';g.fillText('Mari var her',w/2,h*.42);g.fillText('Tørk meg!',w/2,h*.42+58)};
+const wipe=e=>{const b=c.getBoundingClientRect(),a=e.clientX-b.left,y=e.clientY-b.top;g.globalCompositeOperation='destination-out';g.lineWidth=58;g.lineCap='round';g.beginPath();g.moveTo(p?p[0]:a,p?p[1]:y);g.lineTo(a+.1,y);g.stroke();g.globalCompositeOperation='source-over';
+const [ox,oy]=p||[a,y],m=Math.ceil(Math.hypot(a-ox,y-oy)/20)+1;for(let i=0;i<=m;i++){const X=ox+(a-ox)*i/m,Y=oy+(y-oy)*i/m;for(const u of[-20,0,20])for(const v of[-20,0,20]){const A=Math.floor((X+u)/b.width*10),B=Math.floor((Y+v)/b.height*14);if(A>=0&&A<10&&B>=0&&B<14)hits.add(A+','+B)}}
+p=[a,y];if(hits.size>90)done()};
+c.onpointerdown=e=>{if(wiped)return;c.setPointerCapture(e.pointerId);p=null;wipe(e)};c.onpointermove=e=>{if(p&&!wiped)wipe(e)};c.onpointerup=c.onpointercancel=()=>p=null;
+const won=()=>{$('st').textContent='Badstua er din!';$('sp').textContent='Full bevegelighet i skulderen. Men hva med middag?';$('blow').hidden=true;gave()};
+const done=()=>{if(wiped)return;wiped=true;p=null;won();c.style.opacity=0;setTimeout(()=>{if(wiped)c.style.display='none'},950)};
+const regn=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<16;i++){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-40 -32 80 64');s.setAttribute('class','s');s.innerHTML=art[good[i%3]];s.style.left=Math.random()*88+'%';s.style.animationDelay=Math.random()*1.4+'s';document.body.append(s);setTimeout(()=>s.remove(),5600)}};
+$('go').onclick=()=>{st='ride';show()};
+$('inn').onclick=()=>{st='sauna';show();scrollTo(0,0)};$('blow').onclick=done;
+$('copy').onclick=async()=>{const t='Hei Kine! Jeg syklet, du satt på, og nå har jeg fisket meg fram til badstue og sushi. Når passer det for deg?';try{await navigator.clipboard.writeText(t);$('copy').textContent='Kopiert!'}catch{$('copy').textContent='Fikk ikke kopiert. Ring henne heller!'}};
+$('again').onclick=()=>{st='intro';n=0;x=0;got=[];on=null;wiped=false;knob(-Math.PI/2);$('st').textContent='Oi, her var det dugg';$('sp').textContent='Tørk av vinduet med fingeren. Store, sirkulære bevegelser, takk.';$('blow').hidden=false;$('copy').textContent='Kopier melding til Kine';draw();show();scrollTo(0,0)};
+let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow){ow=innerWidth;if(st==='sauna'&&!wiped)fog()}});
+const start=d=>{if(d&&d.st){({st,n,got=[],wiped}=d);x=n/N*END;if(wiped)won()}knob(-Math.PI/2);havn();draw();show();document.fonts?.ready.then(()=>{if(st==='sauna'&&!wiped&&!hits.size)fog()})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,n,got,wiped}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
